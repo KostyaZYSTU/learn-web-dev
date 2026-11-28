@@ -4,27 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barber House — Запись</title>
+    <title>BARBER HOUSE — Выбор даты и времени</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header class="header">
-        <div class="header-content">
-            <h1 class="logo">BARBER HOUSE</h1>
-            <p class="header-text">Онлайн-запись</p>
+        <div class="container header-content">
+            <a class="logo" href="#">BARBER HOUSE</a>
+
+            <nav class="navigation">
+                <a href="#">Главная</a>
+                <a href="#">Услуги</a>
+                <a href="#">Мастера</a>
+                <a href="#" class="button button-primary">Записаться</a>
+            </nav>
         </div>
     </header>
 
-    <main class="main">
-        <section class="booking">
-            <h2 class="booking-title">Выберите дату и время</h2>
-            <p class="booking-description">
-                Мужская стрижка · 1 час · 1500 ₽
-            </p>
+    <main class="container main-content">
 
-            <div class="calendar">
-                <h3 class="calendar-title">Ноябрь 2026</h3>
+        <nav class="booking-steps" aria-label="Этапы записи">
+            <span class="step completed">✓ Мастер</span>
+            <span class="step completed">✓ Услуга</span>
+            <span class="step active">3 Дата и время</span>
+            <span class="step">4 Контакты</span>
+            <span class="step">5 Подтверждение</span>
+        </nav>
+
+        <section class="page-heading">
+            <h1>Выберите дату и время</h1>
+            <p>Шаг 3 из 5 · Мужская стрижка</p>
+        </section>
+
+        <section class="booking-grid">
+
+            <article class="calendar-card">
+                <h2>Декабрь 2026</h2>
 
                 <div class="calendar-grid">
                     <span class="weekday">Пн</span>
@@ -36,66 +52,78 @@
                     <span class="weekday">Вс</span>
 
                     <span class="empty-day"></span>
-                    <span class="empty-day"></span>
-                    <span class="empty-day"></span>
-                    <span class="empty-day"></span>
-                    <span class="empty-day"></span>
-                    <span class="empty-day"></span>
 
-                    <button class="day" type="button">1</button>
-                    <button class="day" type="button">2</button>
-                    <button class="day" type="button">3</button>
-                    <button class="day" type="button">4</button>
-                    <button class="day" type="button">5</button>
-                    <button class="day" type="button">6</button>
-                    <button class="day" type="button">7</button>
-                    <button class="day" type="button">8</button>
-                    <button class="day" type="button">9</button>
-                    <button class="day" type="button">10</button>
-                    <button class="day" type="button">11</button>
-                    <button class="day selected" type="button">12</button>
-                    <button class="day" type="button">13</button>
-                    <button class="day" type="button">14</button>
-                    <button class="day" type="button">15</button>
-                    <button class="day" type="button">16</button>
-                    <button class="day" type="button">17</button>
-                    <button class="day" type="button">18</button>
-                    <button class="day" type="button">19</button>
-                    <button class="day" type="button">20</button>
-                    <button class="day" type="button">21</button>
-                    <button class="day" type="button">22</button>
-                    <button class="day" type="button">23</button>
-                    <button class="day" type="button">24</button>
-                    <button class="day" type="button">25</button>
-                    <button class="day" type="button">26</button>
-                    <button class="day" type="button">27</button>
-                    <button class="day" type="button">28</button>
-                    <button class="day" type="button">29</button>
-                    <button class="day" type="button">30</button>
+                    <button class="day">1</button>
+                    <button class="day">2</button>
+                    <button class="day">3</button>
+                    <button class="day">4</button>
+                    <button class="day unavailable-day">5</button>
+                    <button class="day selected">6</button>
+                    <button class="day">7</button>
+                    <button class="day">8</button>
+                    <button class="day">9</button>
+                    <button class="day">10</button>
+                    <button class="day">11</button>
+                    <button class="day">12</button>
+                    <button class="day">13</button>
+                    <button class="day">14</button>
+                    <button class="day">15</button>
+                    <button class="day">16</button>
+                    <button class="day">17</button>
+                    <button class="day">18</button>
+                    <button class="day">19</button>
+                    <button class="day">20</button>
+                    <button class="day">21</button>
+                    <button class="day">22</button>
+                    <button class="day">23</button>
+                    <button class="day">24</button>
+                    <button class="day">25</button>
+                    <button class="day">26</button>
+                    <button class="day">27</button>
+                    <button class="day">28</button>
+                    <button class="day">29</button>
+                    <button class="day">30</button>
+                    <button class="day">31</button>
                 </div>
-            </div>
+            </article>
 
-            <section class="time-section">
-                <h3 class="time-title">Свободное время · 12 ноября</h3>
+            <article class="time-card">
+                <h2>Доступное время</h2>
+                <p class="selected-date">6 декабря · воскресенье</p>
 
                 <div class="time-grid">
-                    <button class="time-slot" type="button">10:00</button>
-                    <button class="time-slot busy" type="button" disabled>11:30</button>
-                    <button class="time-slot active" type="button">13:00</button>
-                    <button class="time-slot" type="button">14:30</button>
-                    <button class="time-slot" type="button">16:00</button>
-                    <button class="time-slot" type="button">18:00</button>
+                    <button class="time-slot">10:00</button>
+                    <button class="time-slot occupied" disabled>11:00</button>
+                    <button class="time-slot selected">12:00</button>
+                    <button class="time-slot occupied" disabled>13:00</button>
+                    <button class="time-slot">14:00</button>
+                    <button class="time-slot">15:00</button>
                 </div>
-            </section>
+            </article>
 
-            <button class="continue-button" type="button">
-                Продолжить
-            </button>
         </section>
+
+        <div class="booking-actions">
+            <button class="button button-secondary">Назад</button>
+            <button class="button button-primary">Далее</button>
+        </div>
+
     </main>
 
     <footer class="footer">
-        <p class="footer-text">© 2026 Barber House</p>
+        <div class="container footer-content">
+            <a class="logo" href="#">BARBER HOUSE</a>
+
+            <div class="footer-contacts">
+                <span>Москва, ул. Садовая, 15</span>
+                <span>+7 (495) 123-45-67</span>
+                <span>Ежедневно 10:00–19:00</span>
+            </div>
+
+            <p class="copyright">
+                © 2026 BARBER HOUSE · Учебный проект
+            </p>
+        </div>
     </footer>
 
 </body>
