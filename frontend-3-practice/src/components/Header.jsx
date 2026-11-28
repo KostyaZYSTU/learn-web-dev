@@ -1,15 +1,22 @@
 
-function Header() {
+export default function Header() {
     return (
         <header className="header">
-            <div className="header-content">
-                <h1 className="logo">BARBER HOUSE</h1>
-                <span className="header-text">
-                    Онлайн-запись
-                </span>
+            <div className="container header-content">
+                <a className="logo" href="#">
+                    BARBER HOUSE
+                </a>
+
+                <nav className="navigation">
+                    <a href="#">Главная</a>
+                    <a href="#">Услуги</a>
+                    <a href="#">Мастера</a>
+
+                    <a href="#" className="button button-primary">
+                        Записаться
+                    </a>
+                </nav>
             </div>
         </header>
     );
 }
-
-export default Header;
