@@ -1,69 +1,134 @@
 
-const MONTHS = [
-    "января", "февраля", "марта",
-    "апреля", "мая", "июня",
-    "июля", "августа", "сентября",
-    "октября", "ноября", "декабря"
-];
+import {
+    MONTHS_GENITIVE,
+    DAYS_OF_WEEK
+} from "../data/date.js";
 
-function TimeSlots({
+export default function TimeSlots({
     selectedDate,
-    selectedTime,
-    onTimeChange,
     slots,
+    selectedTime,
+    onTimeClick,
     loading,
-    error
+    error,
+    onRetry
 }) {
-    if (!selectedDate) {
-        return (
-            <section className="time-section">
-                <h3 className="time-title">
-                    Выберите дату для просмотра времени
-                </h3>
-            </section>
-        );
-    }
 
     const day = selectedDate.getDate();
-    const month = selectedDate.getMonth();
+
+    const month =
+        MONTHS_GENITIVE[selectedDate.getMonth()];
+
+    const weekday =
+        DAYS_OF_WEEK[selectedDate.getDay()].toLowerCase();
+
+    const hasAvailableSlots = slots.some(
+        slot => !slot.occupied
+    );
 
     return (
-        <section className="time-section">
+        <article className="time-card">
 
-            <h3 className="time-title">
-                Свободное время · {day} {MONTHS[month]}
-            </h3>
+            <h2>Доступное время</h2>
+
+            <p className="selected-date">
+                {day} {month} · {weekday}
+            </p>
 
             {loading ? (
-                <p role="status">Загрузка слотов...</p>
-            ) : error ? (
-                <p role="alert">
-                    Не удалось загрузить время: {error}
-                </p>
-            ) : slots.length === 0 ? (
-                <p>На эту дату нет доступных записей.</p>
-            ) : (
-                <div className="time-grid">
-                    {slots.map((slot) => (
-                        <button
-                            key={slot.time}
-                            type="button"
-                            className={
-                                "time-slot" +
-                                (!slot.available ? " busy" : "") +
-                                (selectedTime === slot.time ? " active" : "")
-                            }
-                            disabled={!slot.available}
-                            onClick={() => onTimeChange(slot.time)}
-                        >
-                            {slot.time}
-                        </button>
-                    ))}
+
+                <div
+                    className="slots-loading"
+                    role="status"
+                >
+
+                    <div className="spinner" />
+
+                    <p>Загрузка слотов…</p>
+
+                    <span>
+                        Получаем данные с сервера
+                    </span>
+
                 </div>
+
+            ) : error ? (
+
+                <div className="slots-error" role="alert">
+
+                    <p>{error}</p>
+
+                    <button
+                        className="button button-primary"
+                        onClick={onRetry}
+                    >
+                        Повторить
+                    </button>
+
+                </div>
+
+            ) : (
+
+                <>
+
+                    <div className="time-grid">
+
+                        {hasAvailableSlots ? (
+
+                            slots.map(slot => {
+
+                                const classes = [
+                                    "time-slot",
+                                    slot.occupied
+                                        ? "occupied"
+                                        : "",
+                                    slot.time === selectedTime
+                                        ? "selected"
+                                        : ""
+                                ].filter(Boolean).join(" ");
+
+                                return (
+
+                                    <button
+                                        key={slot.time}
+                                        className={classes}
+                                        disabled={slot.occupied}
+                                        aria-pressed={
+                                            slot.time === selectedTime
+                                        }
+                                        onClick={() =>
+                                            onTimeClick(slot.time)
+                                        }
+                                    >
+                                        {slot.time}
+                                    </button>
+
+                                );
+                            })
+
+                        ) : (
+
+                            <p className="empty-slots">
+                                На эту дату нет свободного времени.
+                                Выберите другой день.
+                            </p>
+
+                        )}
+
+                    </div>
+
+                    <p className="time-hint">
+
+                        {hasAvailableSlots
+                            ? "Выберите удобное время посещения."
+                            : "Все слоты заняты."}
+
+                    </p>
+
+                </>
+
             )}
 
-        </section>
+        </article>
     );
 }
-
-export default TimeSlots;
