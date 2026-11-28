@@ -4,93 +4,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barber House — Запись</title>
+    <title>BARBER HOUSE — Выбор даты и времени</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header class="header">
-        <div class="header-content">
-            <h1 class="logo">BARBER HOUSE</h1>
-            <span class="header-text">Онлайн-запись</span>
+        <div class="container header-content">
+            <a class="logo" href="#">BARBER HOUSE</a>
+
+            <nav class="navigation">
+                <a href="#">Главная</a>
+                <a href="#">Услуги</a>
+                <a href="#">Мастера</a>
+                <a href="#" class="button button-primary">Записаться</a>
+            </nav>
         </div>
     </header>
 
-    <main class="main">
-        <section class="booking">
-            <h2 class="booking-title">
-                Выберите дату и время
-            </h2>
+    <main class="container main-content">
 
-            <p class="booking-description">
-                Мужская стрижка · 1 час · 1500 ₽
-            </p>
+        <nav class="booking-steps" aria-label="Этапы записи">
+            <span class="step completed">✓ Мастер</span>
+            <span class="step completed">✓ Услуга</span>
+            <span class="step active">3 Дата и время</span>
+            <span class="step">4 Контакты</span>
+            <span class="step">5 Подтверждение</span>
+        </nav>
 
-            <section class="calendar">
-                <div class="calendar-header">
-                    <button
-                        class="month-button"
-                        id="prev-month"
-                        type="button"
-                        aria-label="Предыдущий месяц"
-                    >‹</button>
-
-                    <h3 class="calendar-title" id="month-title">
-                        Календарь
-                    </h3>
-
-                    <button
-                        class="month-button"
-                        id="next-month"
-                        type="button"
-                        aria-label="Следующий месяц"
-                    >›</button>
-                </div>
-
-                <div class="calendar-grid" id="calendar-grid">
-                </div>
-            </section>
-
-            <section class="time-section">
-                <h3 class="time-title" id="time-title">
-                    Свободное время
-                </h3>
-
-                <div class="time-grid" id="time-grid">
-                </div>
-            </section>
-
-            <section class="bottom-bar">
-                <div class="booking-summary">
-                    <span class="summary-label">
-                        Ваша запись
-                    </span>
-                    <p class="summary-date" id="summary-date">
-                        Выберите дату
-                    </p>
-                    <p class="summary-time" id="summary-time">
-                        Время не выбрано
-                    </p>
-                </div>
-
-                <button
-                    class="continue-button"
-                    id="continue-button"
-                    type="button"
-                    disabled
-                >
-                    Продолжить
-                </button>
-            </section>
+        <section class="page-heading">
+            <h1>Выберите дату и время</h1>
+            <p>Шаг 3 из 5 · Мужская стрижка</p>
         </section>
+
+        <section class="booking-grid">
+
+            <article class="calendar-card">
+
+                <div class="calendar-header">
+                    <button class="month-button"
+                            id="prev-month"
+                            aria-label="Предыдущий месяц">‹</button>
+
+                    <h2 id="month-title"></h2>
+
+                    <button class="month-button"
+                            id="next-month"
+                            aria-label="Следующий месяц">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot available-dot"></i> Доступно</span>
+                    <span><i class="legend-dot selected-dot"></i> Выбрано</span>
+                    <span><i class="legend-dot disabled-dot"></i> Недоступно</span>
+                </div>
+
+            </article>
+
+            <article class="time-card">
+                <h2>Доступное время</h2>
+
+                <p class="selected-date" id="selected-date"></p>
+
+                <div class="time-grid" id="time-grid"></div>
+
+                <p class="time-hint" id="time-hint">
+                    Выберите удобное время посещения.
+                </p>
+            </article>
+
+        </section>
+
+        <section class="bottom-bar">
+
+            <div class="booking-summary">
+                <p class="summary-label">Вы выбрали</p>
+                <p class="summary-value" id="booking-summary"
+                   aria-live="polite"></p>
+            </div>
+
+            <div class="booking-actions">
+                <button class="button button-secondary" id="back-button">
+                    Назад
+                </button>
+
+                <button class="button button-primary" id="next-button" disabled>
+                    Далее
+                </button>
+            </div>
+
+        </section>
+
+        <p class="booking-message" id="booking-message"
+           role="status" hidden></p>
+
     </main>
 
     <footer class="footer">
-        <p class="footer-text">
-            © 2026 Barber House
-        </p>
+        <div class="container footer-content">
+
+            <a class="logo" href="#">BARBER HOUSE</a>
+
+            <div class="footer-contacts">
+                <span>Москва, ул. Садовая, 15</span>
+                <span>+7 (495) 123-45-67</span>
+                <span>Ежедневно 10:00–19:00</span>
+            </div>
+
+            <p class="copyright">
+                © 2026 BARBER HOUSE · Учебный проект
+            </p>
+
+        </div>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
